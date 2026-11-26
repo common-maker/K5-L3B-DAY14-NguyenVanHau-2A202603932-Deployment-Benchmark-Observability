@@ -106,9 +106,11 @@ Server: nginx
 
 ## Part 3: Cloud Deployment
 
-### Exercise 3.1: Deploy agent Part 6 (`06-lab-complete/`) lên Railway
+### Exercise 3.2: Deploy agent Part 6 (`06-lab-complete/`) lên Render
 
-- **Public URL:** *(sẽ cập nhật ngay sau bước CP6 deploy Railway)*
+- **Public URL:** https://day14-production-agent-1qhn.onrender.com
+- **Nền tảng:** Render (Blueprint `render.yaml` gồm Docker Web Service `day14-production-agent` + managed Key Value / Redis `day14-agent-redis`).
+- **Kết quả kiểm tra live:** `/health` → `200`, `/ready` → `200` (Redis kết nối thành công), `POST /ask` không có key → `401`, `POST /ask` có `X-API-Key` → `200`.
 - **Chi tiết test & ảnh chụp:** xem [DEPLOYMENT.md](DEPLOYMENT.md) và thư mục `screenshots/` (`dashboard.png`, `running.png`, `test.png`).
 
 ### So sánh `railway.toml` vs `render.yaml`
